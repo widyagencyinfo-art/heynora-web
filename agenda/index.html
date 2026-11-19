@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elige hora para la llamada | Hey Nora</title>
+<meta name="description" content="Mira el vídeo y elige hora para una llamada de 20 minutos con Darío, de Hey Nora.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Elige hora para la llamada · Hey Nora">
+<meta property="og:description" content="20 minutos para ver a Nora contestando a tus clientes por WhatsApp.">
+<meta property="og:image" content="https://heynora.es/agenda/media/concesionarios.jpg">
+<!-- Agenda de Hey Nora (19-nov-2026). Las horas y las reservas salen del MISMO servicio que widy.agency/agenda
+     (Worker widy-api → reuniones del panel), así nunca se pisan. ?n=<negocio> &c=<correo en base64url> -->
+<style>
+@font-face{font-family:Bricolage;src:url(/fuentes/bricolage-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Instrument;src:url(/fuentes/instrument-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Instrument;src:url(/fuentes/instrument-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--tinta:#1C2541;--naranja:#FF6A2B;--naranja2:#FF8A4C;--crema:#FAF6F0;--arena:#EFE5D8;--linea:#1C25411a;--suave:#5B6175;--blanco:#FFFBF6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:Instrument,system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.c{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+.logo{font-family:Bricolage,sans-serif;font-weight:700;letter-spacing:-.035em;font-size:28px;text-decoration:none}
+.logo svg{display:inline-block;width:.56em;height:.56em;margin:0 .035em 0 .045em;transform:translateY(.03em)}
+header .c{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+.wa{font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid var(--linea);padding:9px 16px;border-radius:999px;background:var(--blanco)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--naranja);color:var(--tinta);font:inherit;font-weight:600;font-size:17px;padding:15px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px #FF6A2B55}
+.btn[disabled]{opacity:.5;cursor:default;transform:none;box-shadow:none}
+.hero{display:grid;gap:34px;align-items:center;padding:18px 0 40px}
+@media(min-width:900px){.hero{grid-template-columns:1fr 1.15fr;padding:40px 0 64px}}
+.kw{font-size:15px;font-weight:600;color:var(--naranja);margin:0}
+h1{font-family:Bricolage,sans-serif;font-size:clamp(38px,5.6vw,64px);line-height:1;letter-spacing:-.035em;margin:12px 0 18px}
+h1 em{font-style:normal;color:var(--naranja)}
+.sub{color:var(--suave);margin:0 0 24px;max-width:34em}
+.sub strong{color:var(--tinta)}
+.datos{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:20px 0 0;font-size:15px;color:var(--suave)}
+.datos li::before{content:"✓ ";color:var(--naranja);font-weight:600}
+.video{background:var(--tinta);border-radius:22px;overflow:hidden;box-shadow:0 30px 60px #1C254126}
+.video video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+.agenda{background:var(--blanco);border:1px solid var(--linea);border-radius:26px;padding:28px 20px;margin:0 0 50px}
+@media(min-width:700px){.agenda{padding:40px}}
+h2{font-family:Bricolage,sans-serif;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;line-height:1.05;margin:0 0 8px}
+.ayuda{color:var(--suave);margin:0 0 22px;font-size:16px}
+.dias{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.dia{flex:0 0 auto;min-width:74px;text-align:center;border:1.5px solid var(--linea);background:var(--crema);border-radius:16px;padding:10px 8px;cursor:pointer;font:inherit;color:inherit}
+.dia b{display:block;font-family:Bricolage,sans-serif;font-size:24px;line-height:1.1}
+.dia small{display:block;font-size:13px;color:var(--suave);text-transform:uppercase;letter-spacing:.04em}
+.dia[aria-pressed=true]{background:var(--tinta);color:var(--blanco);border-color:var(--tinta)}
+.dia[aria-pressed=true] small{color:#ffffffb3}
+.horas{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px;min-height:48px}
+.hora{border:1.5px solid var(--linea);background:var(--crema);border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;color:inherit}
+.hora[aria-pressed=true]{background:var(--naranja);border-color:var(--naranja)}
+.vacio{color:var(--suave);font-size:16px}
+form{display:none;margin-top:22px;border-top:1px solid var(--linea);padding-top:22px}
+form.ver{display:block}
+.elegida{font-weight:600;margin:0 0 16px}
+.campos{display:grid;gap:12px}
+@media(min-width:700px){.campos{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:17px;padding:13px 15px;border:1.5px solid var(--linea);border-radius:14px;background:var(--crema);color:inherit}
+input:focus{outline:2px solid var(--naranja2);outline-offset:1px}
+.acepto{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--suave);margin:16px 0 18px}
+.acepto input{margin-top:4px;accent-color:var(--naranja)}
+.error{color:#C2410C;font-weight:600;font-size:15px;min-height:1.2em;margin:10px 0 0}
+.hecho{display:none;text-align:center;padding:20px 0 6px}
+.hecho.ver{display:block}
+.hecho .ok{font-family:Bricolage,sans-serif;font-size:32px;margin:0 0 8px}
+.cargando{color:var(--suave)}
+footer{padding:10px 0 60px;font-size:14px;color:var(--suave)}
+footer .c{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A4C"/><stop offset="1" stop-color="#FF6A2B"/></linearGradient><symbol id="sonrisa" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="url(#s)"/><path d="M30 52 Q50 74 70 52" fill="none" stroke="#FFFBF6" stroke-width="11" stroke-linecap="round"/><circle cx="66" cy="33" r="8" fill="#FFFBF6"/></symbol></defs></svg>
+
+<header><div class="c">
+  <a class="logo" href="/" aria-label="Hey Nora">hey n<svg><use href="#sonrisa"/></svg>ra</a>
+  <a class="wa" href="https://wa.me/34624869847" target="_blank" rel="noopener">WhatsApp</a>
+</div></header>
+
+<main class="c">
+  <section class="hero">
+    <div>
+      <p class="kw" id="para">Para concesionarios y compraventas</p>
+      <h1>Cada cliente que escribe, <em>contestado en segundos.</em></h1>
+      <p class="sub">Mira el vídeo (1 minuto y medio) y elige hora. <strong>20 minutos</strong> para enseñarte a Nora contestando a tus clientes por WhatsApp, sin compromiso.</p>
+      <a class="btn" href="#agenda">Elegir hora para la llamada ↓</a>
+      <ul class="datos"><li>20 minutos por teléfono</li><li>Sin compromiso</li><li>Desde Sevilla</li></ul>
+    </div>
+    <div class="video">
+      <video id="video" autoplay muted playsinline controls preload="metadata" poster="/agenda/media/concesionarios.jpg">
+        <source src="/agenda/media/concesionarios.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section class="agenda" id="agenda" aria-labelledby="agenda-t">
+    <h2 id="agenda-t">Elige día y hora</h2>
+    <p class="ayuda">Te llamo yo al teléfono que me dejes. Hora de España.</p>
+    <div class="dias" id="dias"><p class="cargando">Buscando huecos libres…</p></div>
+    <div class="horas" id="horas"></div>
+
+    <form id="form" novalidate>
+      <p class="elegida" id="elegida"></p>
+      <div class="campos">
+        <div><label for="nombre">Tu nombre</label><input id="nombre" type="text" autocomplete="name" required></div>
+        <div><label for="empresa">Concesionario o compraventa</label><input id="empresa" type="text" autocomplete="organization"></div>
+        <div><label for="telefono">Teléfono para llamarte</label><input id="telefono" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div><label for="email">Correo (opcional)</label><input id="email" type="email" autocomplete="email"></div>
+      </div>
+      <label class="acepto"><input id="acepto" type="checkbox" required> <span>Acepto que Hey Nora (Darío Pulido Moreno) use estos datos solo para esta llamada. <a href="/privacidad">Privacidad</a>.</span></label>
+      <button class="btn" type="submit" id="enviar">Reservar la llamada</button>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+
+    <div class="hecho" id="hecho" role="status">
+      <p class="ok">¡Hecho! 👋</p>
+      <p id="hecho-t"></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="c">
+  <a class="logo" href="/" style="font-size:22px" aria-label="Hey Nora">hey n<svg><use href="#sonrisa"/></svg>ra</a>
+  <span>Hey Nora es un servicio de Darío Pulido Moreno · <a href="/privacidad">Privacidad</a> · <a href="/cookies">Cookies</a></span>
+</div></footer>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://widy-api.widyagency-info.workers.dev/api/agenda';
+  var S = 'nora';
+  var q = new URLSearchParams(location.search);
+  var N = (q.get('n') || '').trim().slice(0, 120);
+  var C = (q.get('c') || '').slice(0, 400);
+  var $ = function (id) { return document.getElementById(id); };
+  var DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  var elegido = { fecha: '', hora: '' };
+
+  if (N) { $('para').textContent = 'Para el equipo de ' + N; $('empresa').value = N; }
+  try {
+    if (C) {
+      var correo = decodeURIComponent(escape(atob(C.replace(/-/g, '+').replace(/_/g, '/'))));
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) $('email').value = correo;
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ accion: 'visita', c: C, n: N, s: S }) }).catch(function () {});
+    }
+  } catch (e) {}
+
+  function bonito(f) {
+    var d = new Date(f + 'T12:00:00Z');
+    return { dia: DIAS[d.getUTCDay()], num: d.getUTCDate(), mes: MESES[d.getUTCMonth()] };
+  }
+  function pintarHoras(dia) {
+    var h = $('horas'); h.innerHTML = '';
+    if (!dia.horas.length) { h.innerHTML = '<p class="vacio">Ese día ya no quedan horas. Prueba otro.</p>'; return; }
+    dia.horas.forEach(function (hora) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'hora'; b.textContent = hora; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        [].forEach.call(h.querySelectorAll('.hora'), function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        elegido = { fecha: dia.fecha, hora: hora };
+        var t = bonito(dia.fecha);
+        $('elegida').textContent = 'Llamada el ' + t.dia + ' ' + t.num + ' de ' + t.mes + ' a las ' + hora + ' (20 minutos)';
+        $('form').classList.add('ver');
+        $('nombre').focus({ preventScroll: true });
+      });
+      h.appendChild(b);
+    });
+  }
+  function cargar() {
+    fetch(API, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      var dias = (d.dias || []).filter(function (x) { return x.horas && x.horas.length; });
+      var cont = $('dias'); cont.innerHTML = '';
+      if (!dias.length) { cont.innerHTML = '<p class="vacio">Ahora mismo no hay huecos libres. Escríbeme por WhatsApp y lo cerramos.</p>'; return; }
+      dias.forEach(function (dia, i) {
+        var t = bonito(dia.fecha);
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'dia'; b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+        b.innerHTML = '<small>' + t.dia + '</small><b>' + t.num + '</b><small>' + t.mes + '</small>';
+        b.addEventListener('click', function () {
+          [].forEach.call(cont.querySelectorAll('.dia'), function (x) { x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true');
+          $('form').classList.remove('ver'); elegido = { fecha: '', hora: '' };
+          pintarHoras(dia);
+        });
+        cont.appendChild(b);
+      });
+      pintarHoras(dias[0]);
+    }).catch(function () {
+      $('dias').innerHTML = '<p class="vacio">No se han podido cargar las horas. Escríbeme por <a href="https://wa.me/34624869847">WhatsApp</a> y lo cerramos.</p>';
+    });
+  }
+
+  $('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = $('error'); err.textContent = '';
+    if (!elegido.fecha) { err.textContent = 'Elige un día y una hora.'; return; }
+    if (!$('nombre').value.trim()) { err.textContent = 'Dime tu nombre.'; return; }
+    if ($('telefono').value.replace(/\D/g, '').length < 9) { err.textContent = 'Pon un teléfono para llamarte.'; return; }
+    if (!$('acepto').checked) { err.textContent = 'Tienes que aceptar la privacidad.'; return; }
+    var btn = $('enviar'); btn.disabled = true; btn.textContent = 'Reservando…';
+    fetch(API, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ accion: 'reservar', s: S, n: N, c: C, nombre: $('nombre').value.trim(), empresa: $('empresa').value.trim(),
+        telefono: $('telefono').value.trim(), email: $('email').value.trim(), fecha: elegido.fecha, hora: elegido.hora, acepto: true })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) { err.textContent = d.error || 'No se ha podido reservar. Prueba otra hora.'; btn.disabled = false; btn.textContent = 'Reservar la llamada'; cargar(); return; }
+      $('form').classList.remove('ver'); $('dias').hidden = true; $('horas').hidden = true; document.querySelector('.ayuda').hidden = true;
+      $('hecho-t').textContent = 'Te llamo el ' + d.cuando + ' al ' + $('telefono').value.trim() + '. Si te surge algo, escríbeme por WhatsApp.';
+      $('hecho').classList.add('ver');
+    }).catch(function () {
+      err.textContent = 'No se ha podido reservar. Escríbeme por WhatsApp al 624 86 98 47.'; btn.disabled = false; btn.textContent = 'Reservar la llamada';
+    });
+  });
+  cargar();
+})();
+</script>
+</body>
+</html>
