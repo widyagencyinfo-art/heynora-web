@@ -20,6 +20,9 @@ main{max-width:980px;margin:0 auto;padding:32px 20px 56px}
 h1{font-family:Bricolage,sans-serif;font-weight:700;font-size:clamp(28px,5vw,44px);line-height:1.1;margin:28px 0 10px;letter-spacing:-.01em}
 p.sub{color:var(--suave);font-size:18px;margin:0 0 24px;max-width:640px}
 video{width:100%;border-radius:16px;background:#000;box-shadow:0 18px 50px #1C254126;display:block}
+.marco{position:relative}
+#sonido{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;cursor:pointer;background:#fff;color:var(--tinta);font:600 17px Instrument,sans-serif;padding:15px 24px;border-radius:999px;box-shadow:0 10px 30px #0006}
+#sonido[hidden]{display:none}
 .datos{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
 .dato{background:#fff;border:1px solid var(--arena);border-radius:12px;padding:14px 18px;flex:1 1 180px}
 .dato b{display:block;font-family:Bricolage,sans-serif;font-size:28px}
@@ -33,7 +36,8 @@ video{width:100%;border-radius:16px;background:#000;box-shadow:0 18px 50px #1C25
 <a class="marca" href="/">Hey Nora</a>
 <h1>Lo que pasa cuando alguien os escribe a las 11 de la noche</h1>
 <p class="sub">Un vídeo corto: cómo un asistente de WhatsApp contesta en segundos, da cita y le pasa al dueño los que preguntan por financiación.</p>
-<video controls playsinline preload="metadata" poster="portada.jpg" src="nora-concesionarios.mp4"></video>
+<div class="marco"><video id="v" controls playsinline autoplay preload="auto" poster="portada.jpg" src="nora-concesionarios.mp4"></video>
+<button id="sonido" hidden>🔊 Toca para escuchar</button></div>
 <div class="datos">
 <div class="dato"><b>142</b><span>conversaciones por WhatsApp en 12 días (Motovatio, Dos Hermanas)</span></div>
 <div class="dato"><b>13</b><span>visitas agendadas en esos mismos 12 días</span></div>
@@ -42,5 +46,12 @@ video{width:100%;border-radius:16px;background:#000;box-shadow:0 18px 50px #1C25
 <a class="cta" href="https://wa.me/34642661387?text=Hola%20Dar%C3%ADo%2C%20he%20visto%20el%20v%C3%ADdeo%20de%20Hey%20Nora">Quiero verlo con mis coches</a>
 <p class="firma">Darío · Hey Nora · heynora.es</p>
 </main>
+<script>
+const v=document.getElementById('v'),b=document.getElementById('sonido');
+v.muted=false;
+v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});b.hidden=false;});
+b.onclick=()=>{v.muted=false;v.currentTime=0;v.play();b.hidden=true;};
+v.addEventListener('volumechange',()=>{if(!v.muted)b.hidden=true;});
+</script>
 </body>
 </html>
